@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile</title>
+    <link rel="stylesheet" th:href="@{/css/Demostyle.css}">
+</head>
+<body>
+    <div class="container">
+        <div class="profile-card">
+            <!-- Profile Header -->
+            <div class="profile-header">
+                <img src="https://picsum.photos/id/100/150/150" alt="Profile Picture" class="profile-img">
+                <h1 th:text="${student.getGreeting()}">Greeting</h1>
+                <p class="major">
+                    <span th:text="${student.major}">Major</span> · Year <span th:text="${student.year}">Year</span>
+                    <span th:if="${student.isUpperDivision()}" class="badge upper">Upper Division</span>
+                    <span th:unless="${student.isUpperDivision()}" class="badge lower">Lower Division</span>
+                </p>
+            </div>
+
+            <!-- Bio Paragraph -->
+            <div class="profile-bio">
+                <h2>📖 About Me</h2>
+                <div th:utext="${student.bio}">Bio text here</div>
+            </div>
+
+            <!-- Skills List -->
+            <div class="skills">
+                <h2>⚙️ Technical Skills</h2>
+                <ul>
+                    <li th:each="skill : ${student.skills}" th:text="${skill}">Skill</li>
+                </ul>
+            </div>
+
+            <!-- Courses Table -->
+            <div class="courses">
+                <h2>📚 Current Courses</h2>
+                <table>
+                    <thead>
+                        <tr><th>Code</th><th>Course Name</th><th>Credits</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="course : ${courses}">
+                            <td th:text="${course.code}">CS301</td>
+                            <td th:text="${course.name}">Course Name</td>
+                            <td th:text="${course.credits}">3</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Interactive Button + Hidden Section (JavaScript) -->
+            <div class="contact-section">
+                <button id="toggleContactBtn" class="toggle-btn">📧 Show Contact Info</button>
+                <div id="contactInfo" class="contact-info hidden">
+                    <p><strong>Email:</strong> <span th:text="${student.email}">email@example.com</span></p>
+                    <p><strong>Phone:</strong> (555) 123-4567 (Office hours: M/W 2-4pm)</p>
+                    <p><strong>Office:</strong> Room 302, CS Building</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script th:src="@{/js/Demoscript.js}"></script>
+</script>
+</body>
+</html>
